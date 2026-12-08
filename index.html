@@ -9,13 +9,50 @@
 *{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Tahoma,sans-serif;}
 html{scroll-behavior:smooth;}
 body{color:var(--text-main);line-height:1.6;background-color:var(--bg-dark);overflow-x:hidden;background-image:linear-gradient(rgba(81,83,82,0.92),rgba(81,83,82,0.98)),url('texture3.jpg');background-size:cover;background-attachment:fixed;background-position:center;}
-nav{background-color:rgba(0,140,149,0.95);backdrop-filter:blur(10px);padding:1rem 5%;position:sticky;top:0;z-index:1000;display:flex;justify-content:space-between;align-items:center;box-shadow:0 4px 20px rgba(0,0,0,0.3);border-bottom:1px solid var(--border-color);}
-nav .logo{color:var(--text-light);font-weight:bold;font-size:1.2rem;text-transform:uppercase;letter-spacing:1px;}
-nav ul{list-style:none;display:flex;gap:20px;flex-wrap:wrap;}
+
+/* === НАВИГАЦИЯ === */
+nav{background-color:rgba(0,140,149,0.95);backdrop-filter:blur(10px);padding:1rem 5%;position:sticky;top:0;z-index:1000;display:flex;justify-content:space-between;align-items:center;box-shadow:0 4px 20px rgba(0,0,0,0.3);border-bottom:1px solid var(--border-color);overflow:visible;}
+nav .logo{display:none;}
+nav ul{list-style:none;display:flex;gap:20px;flex-wrap:wrap;margin-left:auto;}
 nav ul li a{color:var(--text-light);text-decoration:none;font-weight:500;transition:color 0.3s ease;position:relative;}
 nav ul li a::after{content:'';position:absolute;width:0;height:2px;bottom:-5px;left:0;background-color:var(--accent-color);transition:width 0.3s ease;}
 nav ul li a:hover::after{width:100%;}
 nav ul li a:hover{color:var(--accent-color);}
+
+/* === КУРТКА-ЛОГОТИП (абсолютно позиционирована, свисает сверху) === */
+.jacket-link{
+  position:absolute;
+  top:-20px;
+  left:5%;
+  height:168px;
+  width:168px;
+  display:flex;
+  align-items:flex-start;
+  justify-content:center;
+  text-decoration:none;
+  transform-origin:50% 0%;
+  will-change:transform;
+  z-index:1001;
+  pointer-events:auto;
+}
+.jacket-img{
+  height:100%;
+  width:auto;
+  max-width:none;
+  display:block;
+  filter:drop-shadow(0 6px 10px rgba(0,0,0,0.5));
+  transition:transform 0.9s cubic-bezier(0.22,1,0.36,1);
+  pointer-events:none;
+  transform-origin:50% 0%;
+}
+@keyframes jacketIdle{
+  0%,100%{transform:rotate(0deg);}
+  25%{transform:rotate(4deg);}
+  75%{transform:rotate(-4deg);}
+}
+.jacket-img.idle{animation:jacketIdle 6s ease-in-out infinite;}
+
+/* === HEADER === */
 header{position:relative;background-color:var(--bg-dark);background-image:linear-gradient(rgba(81,83,82,0.8),rgba(81,83,82,0.9)),url('texture1.jpg'),url('texture2.jpg');background-size:cover,cover,cover;background-position:center;background-blend-mode:normal,overlay,overlay;background-attachment:fixed,scroll,scroll;color:var(--text-light);text-align:center;padding:100px 20px 80px;display:flex;flex-direction:column;align-items:center;border-bottom:2px solid var(--primary-color);}
 .hero-photo{width:200px;height:200px;border-radius:50%;object-fit:cover;border:4px solid var(--primary-color);margin-bottom:25px;box-shadow:0 0 30px rgba(49,128,194,0.5);animation:float 4s ease-in-out infinite;position:relative;z-index:2;}
 @keyframes float{0%,100%{transform:translateY(0);}50%{transform:translateY(-10px);}}
@@ -32,6 +69,8 @@ header{position:relative;background-color:var(--bg-dark);background-image:linear
 .btn-download:hover{background-color:var(--accent-color);color:#fff;border-color:var(--accent-color);box-shadow:0 0 15px rgba(255,103,0,0.5);}
 .btn-outline{background-color:transparent;border:2px solid var(--accent-color);color:var(--text-light);opacity:1 !important;}
 .btn-outline:hover{background-color:var(--accent-color);color:white;box-shadow:0 0 15px rgba(255,103,0,0.5);}
+
+/* === СЕКЦИИ === */
 section{padding:80px 5%;overflow:hidden;position:relative;}
 section:nth-child(odd){background-color:rgba(81,83,82,0.85);}
 section:nth-child(even){background-color:rgba(65,67,66,0.95);border-top:1px solid rgba(255,255,255,0.1);border-bottom:1px solid rgba(255,255,255,0.1);}
@@ -55,14 +94,20 @@ section:hover .section-title::after{width:100px;background-color:var(--accent-co
 .presentation-download .btn-presentation:hover{background-color:var(--accent-color);border-color:var(--accent-color);transform:translateY(-3px);box-shadow:0 6px 20px rgba(255,103,0,0.5);}
 .map-container{max-width:1200px;margin:0 auto;border-radius:15px;overflow:hidden;box-shadow:0 10px 30px rgba(0,0,0,0.4);transition:box-shadow 0.3s ease;border:1px solid var(--border-color);}
 .map-container:hover{box-shadow:0 15px 40px rgba(49,128,194,0.4);border-color:var(--primary-color);}
+
+/* === FOOTER === */
 footer{background-color:var(--bg-dark);background-image:linear-gradient(rgba(0,140,149,0.9),rgba(81,83,82,0.98)),url('texture3.jpg');background-size:cover;background-position:center;background-attachment:fixed;color:var(--text-light);text-align:center;padding:80px 20px 60px;border-top:2px solid var(--accent-color);}
 footer a{color:var(--accent-color);text-decoration:none;transition:color 0.3s ease;font-weight:bold;}
 footer a:hover{color:#fff;text-shadow:0 0 10px rgba(255,103,0,0.5);}
 footer p{color:var(--text-light);opacity:0.9;}
 .footer-photo{width:120px;height:120px;border-radius:50%;object-fit:cover;border:3px solid var(--primary-color);margin-bottom:20px;transition:transform 0.3s ease;box-shadow:0 0 20px rgba(49,128,194,0.6);}
 .footer-photo:hover{transform:rotate(5deg) scale(1.05);}
+
+/* === АНИМАЦИИ ПОЯВЛЕНИЯ === */
 .fade-in-up{opacity:0;transform:translateY(40px);transition:opacity 0.8s ease-out,transform 0.8s ease-out;}
 .fade-in-up.visible{opacity:1;transform:translateY(0);}
+
+/* === СЛАЙДШОУ === */
 .slideshow{position:relative;width:100%;height:400px;border-radius:10px;overflow:hidden;box-shadow:0 10px 20px rgba(0,0,0,0.4);transition:box-shadow 0.4s ease,border-color 0.4s ease;cursor:pointer;border:1px solid var(--border-color);}
 .slideshow:hover{box-shadow:0 15px 30px rgba(49,128,194,0.4);border-color:var(--primary-color);}
 .slideshow .slide{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;opacity:0;transform:translateX(60px) scale(0.98);transition:opacity 0.6s ease,transform 0.6s ease;pointer-events:none;z-index:1;}
@@ -77,28 +122,44 @@ footer p{color:var(--text-light);opacity:0.9;}
 .slideshow .dots{position:absolute;bottom:10px;left:0;right:0;display:flex;justify-content:center;gap:6px;z-index:3;}
 .slideshow .dots span{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,0.4);cursor:pointer;transition:background 0.3s ease,transform 0.3s ease;}
 .slideshow .dots span.active{background:var(--accent-color);transform:scale(1.3);box-shadow:0 0 10px var(--accent-color);}
+
+/* === ОВЕРЛЕЙ СЕРТИФИКАТОВ === */
 .cert-overlay{display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.85);z-index:9999;justify-content:center;align-items:center;padding:20px;backdrop-filter:blur(5px);cursor:pointer;}
 .cert-overlay img{max-width:90%;max-height:90%;box-shadow:0 0 30px rgba(255,103,0,0.5);border:3px solid var(--primary-color);border-radius:10px;transform:scale(0.9);transition:transform 0.2s ease;cursor:default;}
 .cert-overlay.show{display:flex;}
 .cert-overlay.show img{transform:scale(1);}
-@media (max-width:768px){nav{flex-direction:column;gap:15px;}nav ul{justify-content:center;}.header-content h1{font-size:2rem;}.grid-2{grid-template-columns:1fr;}.slideshow{height:300px;}header{padding:80px 20px 60px;}}
+
+/* === МОБИЛЬНАЯ ВЕРСИЯ === */
+@media (max-width:768px){
+  nav{flex-direction:column;gap:15px;padding-top:1.4rem;}
+  nav ul{justify-content:center;margin-left:0;}
+  .jacket-link{height:120px;width:120px;top:-16px;left:50%;margin-left:-60px;transform-origin:50% 0%;}
+  .header-content h1{font-size:2rem;}
+  .grid-2{grid-template-columns:1fr;}
+  .slideshow{height:300px;}
+  header{padding:80px 20px 60px;}
+}
 </style>
 </head>
 <body>
+
 <nav>
-<div class="logo">Загинайченко Д.А.</div>
-<ul>
-<li><a href="#oil-gas">Оборудование</a></li>
-<li><a href="#audit">Аудиты</a></li>
-<li><a href="#management">Руководство</a></li>
-<li><a href="#agro">Сюрвей</a></li>
-<li><a href="#certificates">Сертификаты</a></li>
-<li><a href="#about">О себе</a></li>
-<li><a href="#map">География</a></li>
-<li><a href="#contacts">Контакты</a></li>
-</ul>
+  <a href="#top" class="jacket-link" id="jacketLink" aria-label="В начало страницы">
+    <img src="zag-jacket.png" alt="ZAG Est.1974 — в начало страницы" class="jacket-img" id="jacketImg">
+  </a>
+  <ul>
+    <li><a href="#oil-gas">Оборудование</a></li>
+    <li><a href="#audit">Аудиты</a></li>
+    <li><a href="#management">Руководство</a></li>
+    <li><a href="#agro">Сюрвей</a></li>
+    <li><a href="#certificates">Сертификаты</a></li>
+    <li><a href="#about">О себе</a></li>
+    <li><a href="#map">География</a></li>
+    <li><a href="#contacts">Контакты</a></li>
+  </ul>
 </nav>
-<header>
+
+<header id="top">
 <div class="header-content" style="display:flex;flex-direction:column;align-items:center;width:100%;">
 <img src="photo_hero.jpg" alt="Дмитрий Загинайченко" class="hero-photo">
 <h1>Дмитрий Загинайченко</h1>
@@ -110,6 +171,7 @@ footer p{color:var(--text-light);opacity:0.9;}
 <a href="#contacts" class="btn btn-outline">Связаться со мной</a>
 </div>
 </header>
+
 <section id="oil-gas">
 <h2 class="section-title fade-in-up">Оборудование</h2>
 <div class="grid-2 fade-in-up">
@@ -134,6 +196,7 @@ footer p{color:var(--text-light);opacity:0.9;}
 </div>
 </div>
 </section>
+
 <section id="audit">
 <h2 class="section-title fade-in-up">Аудиты и системы качества</h2>
 <div class="grid-2 fade-in-up">
@@ -154,6 +217,7 @@ footer p{color:var(--text-light);opacity:0.9;}
 </div>
 </div>
 </section>
+
 <section id="management">
 <h2 class="section-title fade-in-up">Опыт руководства</h2>
 <div class="grid-2 fade-in-up">
@@ -179,6 +243,7 @@ footer p{color:var(--text-light);opacity:0.9;}
 </div>
 </div>
 </section>
+
 <section id="agro">
 <h2 class="section-title fade-in-up">Сюрвей</h2>
 <div class="grid-2 fade-in-up">
@@ -208,6 +273,7 @@ footer p{color:var(--text-light);opacity:0.9;}
 </a>
 </div>
 </section>
+
 <section id="certificates">
 <h2 class="section-title fade-in-up">Сертификаты</h2>
 <div class="certificates-grid fade-in-up">
@@ -219,6 +285,7 @@ footer p{color:var(--text-light);opacity:0.9;}
 <div class="cert-btn" onclick="showCert('cert_fire.jpg')">Пожарная безопасность</div>
 </div>
 </section>
+
 <section id="about">
 <h2 class="section-title fade-in-up">О себе</h2>
 <div class="about-grid fade-in-up">
@@ -249,6 +316,7 @@ footer p{color:var(--text-light);opacity:0.9;}
 </div>
 </div>
 </section>
+
 <section id="map">
 <h2 class="section-title fade-in-up">География проектов</h2>
 <p class="fade-in-up" style="text-align:center;max-width:800px;margin:0 auto 40px;">Более 1000 инспекций и аудитов по всей России, а также в странах Азии, Европы и СНГ. Ключевые площадки и заводы-изготовители на карте.</p>
@@ -256,6 +324,7 @@ footer p{color:var(--text-light);opacity:0.9;}
 <iframe src="https://yandex.ru/map-widget/v1/?um=constructor%3Ac7d89ad485599a926b91acf41523f2f25c5e1e6c274fbfab771c409cbe2c2a0d&amp;source=constructor" width="100%" height="600" frameborder="0"></iframe>
 </div>
 </section>
+
 <footer id="contacts">
 <img src="photo_hero.jpg" alt="Дмитрий Загинайченко" class="footer-photo fade-in-up">
 <h2 class="fade-in-up" style="margin-bottom:20px;color:var(--text-light);">Связаться со мной</h2>
@@ -265,22 +334,94 @@ footer p{color:var(--text-light);opacity:0.9;}
 <p class="fade-in-up" style="font-size:1.2rem;margin-bottom:30px;">Локация: г. Ростов-на-Дону (готов к командировкам по РФ и СНГ)</p>
 <p class="fade-in-up" style="opacity:0.6;font-size:0.9rem;">© 2026 Дмитрий Загинайченко. Все права защищены.</p>
 </footer>
+
 <div id="certOverlay" class="cert-overlay" onclick="hideCert(event)"><img id="certImage" src="" alt="Сертификат"></div>
+
 <script>
 function showCert(src){document.getElementById('certImage').src=src;document.getElementById('certOverlay').classList.add('show');}
 function hideCert(event){if(event && event.target.id === 'certImage') return; document.getElementById('certOverlay').classList.remove('show');}
+
 document.addEventListener("DOMContentLoaded",function(){
-const observer=new IntersectionObserver((entries)=>{entries.forEach(entry=>{if(entry.isIntersecting)entry.target.classList.add('visible');});},{threshold:0.1});
-document.querySelectorAll('.fade-in-up').forEach((el)=>observer.observe(el));
-document.querySelectorAll('.slideshow').forEach(function(ss){
-const slides=ss.querySelectorAll('.slide');const dotsBox=ss.querySelector('.dots');const interval=parseInt(ss.dataset.interval,10)||4000;let current=0;let timer=null;let animating=false;
-slides.forEach(function(_,i){const dot=document.createElement('span');if(i===0)dot.classList.add('active');dot.addEventListener('click',function(e){e.stopPropagation();goTo(i);reset();});dotsBox.appendChild(dot);});
-const dots=dotsBox.querySelectorAll('span');
-function goTo(index,dir){const nextIndex=(index+slides.length)%slides.length;if(animating||nextIndex===current)return;animating=true;const direction=dir||(nextIndex>current?'next':'prev');const oldSlide=slides[current];const newSlide=slides[nextIndex];newSlide.classList.remove('leaving-left','leaving-right','active');newSlide.style.transition='none';newSlide.style.transform=direction==='next'?'translateX(60px) scale(0.98)':'translateX(-60px) scale(0.98)';newSlide.style.opacity='0';void newSlide.offsetWidth;newSlide.style.transition='';newSlide.style.transform='';newSlide.style.opacity='';newSlide.classList.add('active');oldSlide.classList.remove('active');oldSlide.classList.add(direction==='next'?'leaving-left':'leaving-right');dots[current].classList.remove('active');dots[nextIndex].classList.add('active');current=nextIndex;setTimeout(function(){oldSlide.classList.remove('leaving-left','leaving-right');animating=false;},650);}
-function next(){goTo(current+1,'next');}function prev(){goTo(current-1,'prev');}function start(){timer=setInterval(next,interval);}function stop(){clearInterval(timer);}function reset(){stop();start();}
-ss.addEventListener('click',function(e){if(e.target.closest('.arrow')||e.target.closest('.dots'))return;next();reset();});
-ss.querySelector('.next').addEventListener('click',function(e){e.stopPropagation();next();reset();});ss.querySelector('.prev').addEventListener('click',function(e){e.stopPropagation();prev();reset();});
-ss.addEventListener('mouseenter',stop);ss.addEventListener('mouseleave',start);start();});});
+  const observer=new IntersectionObserver((entries)=>{entries.forEach(entry=>{if(entry.isIntersecting)entry.target.classList.add('visible');});},{threshold:0.1});
+  document.querySelectorAll('.fade-in-up').forEach((el)=>observer.observe(el));
+
+  document.querySelectorAll('.slideshow').forEach(function(ss){
+    const slides=ss.querySelectorAll('.slide');const dotsBox=ss.querySelector('.dots');const interval=parseInt(ss.dataset.interval,10)||4000;let current=0;let timer=null;let animating=false;
+    slides.forEach(function(_,i){const dot=document.createElement('span');if(i===0)dot.classList.add('active');dot.addEventListener('click',function(e){e.stopPropagation();goTo(i);reset();});dotsBox.appendChild(dot);});
+    const dots=dotsBox.querySelectorAll('span');
+    function goTo(index,dir){const nextIndex=(index+slides.length)%slides.length;if(animating||nextIndex===current)return;animating=true;const direction=dir||(nextIndex>current?'next':'prev');const oldSlide=slides[current];const newSlide=slides[nextIndex];newSlide.classList.remove('leaving-left','leaving-right','active');newSlide.style.transition='none';newSlide.style.transform=direction==='next'?'translateX(60px) scale(0.98)':'translateX(-60px) scale(0.98)';newSlide.style.opacity='0';void newSlide.offsetWidth;newSlide.style.transition='';newSlide.style.transform='';newSlide.style.opacity='';newSlide.classList.add('active');oldSlide.classList.remove('active');oldSlide.classList.add(direction==='next'?'leaving-left':'leaving-right');dots[current].classList.remove('active');dots[nextIndex].classList.add('active');current=nextIndex;setTimeout(function(){oldSlide.classList.remove('leaving-left','leaving-right');animating=false;},650);}
+    function next(){goTo(current+1,'next');}function prev(){goTo(current-1,'prev');}function start(){timer=setInterval(next,interval);}function stop(){clearInterval(timer);}function reset(){stop();start();}
+    ss.addEventListener('click',function(e){if(e.target.closest('.arrow')||e.target.closest('.dots'))return;next();reset();});
+    ss.querySelector('.next').addEventListener('click',function(e){e.stopPropagation();next();reset();});ss.querySelector('.prev').addEventListener('click',function(e){e.stopPropagation();prev();reset();});
+    ss.addEventListener('mouseenter',stop);ss.addEventListener('mouseleave',start);start();});
+});
+
+/* === МАЯТНИК КУРТКИ === */
+(function(){
+  const img=document.getElementById('jacketImg');
+  if(!img) return;
+
+  let lastY=window.scrollY;
+  let angle=0, velocity=0, raf=null, idleTimer=null, idleStarted=false;
+
+  const stiffness=0.012;
+  const damping=0.92;
+  const MAX_ANGLE=30;
+  const MAX_VELOCITY=6;
+
+  function startIdle(){ if(idleStarted) return; idleStarted=true; img.classList.add('idle'); }
+  function stopIdle(){ idleStarted=false; img.classList.remove('idle'); }
+
+  function tick(){
+    velocity += -angle*stiffness;
+    velocity *= damping;
+    angle += velocity;
+
+    if(angle > MAX_ANGLE){ angle=MAX_ANGLE; velocity*=-0.4; }
+    if(angle < -MAX_ANGLE){ angle=-MAX_ANGLE; velocity*=-0.4; }
+
+    if(Math.abs(angle)<0.05 && Math.abs(velocity)<0.05){
+      angle=0; velocity=0;
+      img.style.transform='rotate(0deg)';
+      raf=null;
+      clearTimeout(idleTimer);
+      idleTimer=setTimeout(startIdle,1000);
+      return;
+    }
+    img.style.transform='rotate('+angle.toFixed(2)+'deg)';
+    raf=requestAnimationFrame(tick);
+  }
+
+  function kick(strength){
+    stopIdle();
+    clearTimeout(idleTimer);
+    velocity += Math.max(-MAX_VELOCITY, Math.min(MAX_VELOCITY, strength));
+    if(!raf) raf=requestAnimationFrame(tick);
+  }
+
+  let scrollTicking=false;
+  window.addEventListener('scroll',function(){
+    if(scrollTicking) return;
+    scrollTicking=true;
+    requestAnimationFrame(function(){
+      const y=window.scrollY;
+      const delta=y-lastY;
+      lastY=y;
+      if(Math.abs(delta)>0.5){ kick(delta*0.08); }
+      scrollTicking=false;
+    });
+  },{passive:true});
+
+  document.getElementById('jacketLink').addEventListener('click',function(e){
+    e.preventDefault();
+    kick(3);
+    window.scrollTo({top:0,behavior:'smooth'});
+  });
+
+  window.addEventListener('load',function(){
+    idleTimer=setTimeout(startIdle,2000);
+  });
+})();
 </script>
 </body>
 </html>
