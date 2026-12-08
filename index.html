@@ -5,30 +5,64 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Дмитрий Загинайченко — Инспекционный контроль и аудит</title>
 <style>
-:root{--primary-color:#3180C2;--secondary-color:#008C95;--accent-color:#FF6700;--text-main:#f0f0f0;--text-light:#fff;--bg-dark:#515352;--border-color:rgba(49,128,194,0.4);}
+:root{
+  /* Основная палитра */
+  --c-primary:#048B91;
+  --c-primary-dark:#1D696D;
+  --c-primary-deep:#015A5E;
+  --c-primary-light:#36C2C8;
+  --c-primary-soft:#5DC3C8;
+  /* Дополнительная палитра */
+  --c-accent:#F07205;
+  --c-accent-brown:#B46D30;
+  --c-accent-deep:#9C4902;
+  --c-accent-light:#F79642;
+  --c-accent-soft:#F7B072;
+  /* Текст */
+  --text-light:#f0f7f7;
+  --text-dark:#015A5E;
+  --text-dark-2:#1D696D;
+  --border-light:rgba(93,195,200,0.35);
+  --border-dark:rgba(29,105,109,0.25);
+}
 *{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Tahoma,sans-serif;}
 html{scroll-behavior:smooth;}
-body{color:var(--text-main);line-height:1.6;background-color:var(--bg-dark);overflow-x:hidden;background-image:linear-gradient(rgba(81,83,82,0.92),rgba(81,83,82,0.98)),url('texture3.jpg');background-size:cover;background-attachment:fixed;background-position:center;}
+body{
+  color:var(--text-light);
+  line-height:1.6;
+  background-color:var(--c-primary-dark);
+  overflow-x:hidden;
+  background-image:linear-gradient(rgba(29,105,109,0.94),rgba(1,90,94,0.97)),url('texture3.jpg');
+  background-size:cover;
+  background-attachment:fixed;
+  background-position:center;
+}
 
 /* === НАВИГАЦИЯ === */
-nav{background-color:rgba(0,140,149,0.95);backdrop-filter:blur(10px);padding:1rem 5%;position:sticky;top:0;z-index:1000;display:flex;justify-content:space-between;align-items:center;box-shadow:0 4px 20px rgba(0,0,0,0.3);border-bottom:1px solid var(--border-color);overflow:visible;}
+nav{
+  background-color:var(--c-primary);
+  backdrop-filter:blur(10px);
+  padding:1rem 5%;
+  position:sticky;top:0;z-index:1000;
+  display:flex;justify-content:space-between;align-items:center;
+  box-shadow:0 4px 20px rgba(1,90,94,0.45);
+  border-bottom:1px solid var(--border-light);
+  overflow:visible;
+}
 nav .logo{display:none;}
 nav ul{list-style:none;display:flex;gap:20px;flex-wrap:wrap;margin-left:auto;}
 nav ul li a{color:var(--text-light);text-decoration:none;font-weight:500;transition:color 0.3s ease;position:relative;}
-nav ul li a::after{content:'';position:absolute;width:0;height:2px;bottom:-5px;left:0;background-color:var(--accent-color);transition:width 0.3s ease;}
+nav ul li a::after{content:'';position:absolute;width:0;height:2px;bottom:-5px;left:0;background-color:var(--c-accent-light);transition:width 0.3s ease;}
 nav ul li a:hover::after{width:100%;}
-nav ul li a:hover{color:var(--accent-color);}
+nav ul li a:hover{color:var(--c-accent-soft);}
 
-/* === КУРТКА-ЛОГОТИП (абсолютно позиционирована, свисает сверху) === */
+/* === КУРТКА-ЛОГОТИП === */
 .jacket-link{
   position:absolute;
   top:-20px;
   left:5%;
-  height:168px;
-  width:168px;
-  display:flex;
-  align-items:flex-start;
-  justify-content:center;
+  height:168px;width:168px;
+  display:flex;align-items:flex-start;justify-content:center;
   text-decoration:none;
   transform-origin:50% 0%;
   will-change:transform;
@@ -36,11 +70,8 @@ nav ul li a:hover{color:var(--accent-color);}
   pointer-events:auto;
 }
 .jacket-img{
-  height:100%;
-  width:auto;
-  max-width:none;
-  display:block;
-  filter:drop-shadow(0 6px 10px rgba(0,0,0,0.5));
+  height:100%;width:auto;max-width:none;display:block;
+  filter:drop-shadow(0 6px 10px rgba(1,90,94,0.65));
   transition:transform 0.9s cubic-bezier(0.22,1,0.36,1);
   pointer-events:none;
   transform-origin:50% 0%;
@@ -53,54 +84,153 @@ nav ul li a:hover{color:var(--accent-color);}
 .jacket-img.idle{animation:jacketIdle 6s ease-in-out infinite;}
 
 /* === HEADER === */
-header{position:relative;background-color:var(--bg-dark);background-image:linear-gradient(rgba(81,83,82,0.8),rgba(81,83,82,0.9)),url('texture1.jpg'),url('texture2.jpg');background-size:cover,cover,cover;background-position:center;background-blend-mode:normal,overlay,overlay;background-attachment:fixed,scroll,scroll;color:var(--text-light);text-align:center;padding:100px 20px 80px;display:flex;flex-direction:column;align-items:center;border-bottom:2px solid var(--primary-color);}
-.hero-photo{width:200px;height:200px;border-radius:50%;object-fit:cover;border:4px solid var(--primary-color);margin-bottom:25px;box-shadow:0 0 30px rgba(49,128,194,0.5);animation:float 4s ease-in-out infinite;position:relative;z-index:2;}
+header{
+  position:relative;
+  background-color:var(--c-primary-dark);
+  background-image:linear-gradient(rgba(1,90,94,0.85),rgba(29,105,109,0.92)),url('texture1.jpg'),url('texture2.jpg');
+  background-size:cover,cover,cover;
+  background-position:center;
+  background-blend-mode:normal,overlay,overlay;
+  background-attachment:fixed,scroll,scroll;
+  color:var(--text-light);
+  text-align:center;
+  padding:100px 20px 80px;
+  display:flex;flex-direction:column;align-items:center;
+  border-bottom:3px solid var(--c-accent);
+}
+.hero-photo{
+  width:200px;height:200px;border-radius:50%;object-fit:cover;
+  border:4px solid var(--c-primary-light);
+  margin-bottom:25px;
+  box-shadow:0 0 30px rgba(93,195,200,0.55);
+  animation:float 4s ease-in-out infinite;
+  position:relative;z-index:2;
+}
 @keyframes float{0%,100%{transform:translateY(0);}50%{transform:translateY(-10px);}}
 .header-content>*{opacity:0;animation:fadeInDown 1s forwards;position:relative;z-index:2;}
-.header-content h1{animation-delay:0.3s;font-size:3rem;margin-bottom:15px;text-shadow:0 2px 10px rgba(0,0,0,0.6);}
-.header-content p{animation-delay:0.5s;font-size:1.3rem;max-width:800px;margin:0 auto 30px;opacity:0.9;color:#eee;}
+.header-content h1{animation-delay:0.3s;font-size:3rem;margin-bottom:15px;text-shadow:0 2px 12px rgba(1,90,94,0.8);color:var(--text-light);}
+.header-content p{animation-delay:0.5s;font-size:1.3rem;max-width:800px;margin:0 auto 30px;opacity:0.95;color:var(--c-primary-soft);}
 .header-content .download-buttons{animation-delay:0.7s;}
 .header-content .btn-outline{animation-delay:0.9s;}
 @keyframes fadeInDown{from{opacity:0;transform:translateY(-20px);}to{opacity:1;transform:translateY(0);}}
-.btn{display:inline-block;padding:12px 30px;background-color:var(--primary-color);color:white;text-decoration:none;border-radius:5px;font-weight:bold;transition:all 0.3s ease;border:none;cursor:pointer;box-shadow:0 4px 6px rgba(0,0,0,0.3);text-align:center;}
-.btn:hover{background-color:var(--secondary-color);transform:translateY(-3px);box-shadow:0 6px 15px rgba(0,140,149,0.5);}
+
+/* === КНОПКИ === */
+.btn{
+  display:inline-block;padding:12px 30px;
+  background-color:var(--c-accent);
+  color:#fff;text-decoration:none;border-radius:5px;font-weight:bold;
+  transition:all 0.3s ease;border:none;cursor:pointer;
+  box-shadow:0 4px 10px rgba(156,73,2,0.4);
+  text-align:center;
+}
+.btn:hover{background-color:var(--c-accent-deep);transform:translateY(-3px);box-shadow:0 6px 18px rgba(156,73,2,0.55);}
 .download-buttons{display:flex;justify-content:center;gap:15px;flex-wrap:wrap;margin-bottom:25px;opacity:1 !important;}
-.btn-download{background-color:rgba(255,255,255,0.15);color:var(--text-light);border:1px solid rgba(255,255,255,0.3);padding:10px 20px;font-size:1rem;display:flex;align-items:center;gap:8px;backdrop-filter:blur(5px);}
-.btn-download:hover{background-color:var(--accent-color);color:#fff;border-color:var(--accent-color);box-shadow:0 0 15px rgba(255,103,0,0.5);}
-.btn-outline{background-color:transparent;border:2px solid var(--accent-color);color:var(--text-light);opacity:1 !important;}
-.btn-outline:hover{background-color:var(--accent-color);color:white;box-shadow:0 0 15px rgba(255,103,0,0.5);}
+.btn-download{
+  background-color:rgba(255,255,255,0.14);
+  color:var(--text-light);
+  border:1px solid var(--border-light);
+  padding:10px 20px;font-size:1rem;
+  display:flex;align-items:center;gap:8px;
+  backdrop-filter:blur(5px);
+}
+.btn-download:hover{background-color:var(--c-accent-light);color:var(--c-primary-deep);border-color:var(--c-accent-light);box-shadow:0 0 15px rgba(247,150,66,0.6);}
+.btn-outline{background-color:transparent;border:2px solid var(--c-accent-light);color:var(--text-light);opacity:1 !important;}
+.btn-outline:hover{background-color:var(--c-accent-light);color:var(--c-primary-deep);box-shadow:0 0 15px rgba(247,150,66,0.6);}
 
 /* === СЕКЦИИ === */
 section{padding:80px 5%;overflow:hidden;position:relative;}
-section:nth-child(odd){background-color:rgba(81,83,82,0.85);}
-section:nth-child(even){background-color:rgba(65,67,66,0.95);border-top:1px solid rgba(255,255,255,0.1);border-bottom:1px solid rgba(255,255,255,0.1);}
-.section-title{text-align:center;font-size:2.2rem;color:var(--text-light);margin-bottom:50px;position:relative;text-shadow:0 2px 5px rgba(0,0,0,0.4);}
-.section-title::after{content:'';display:block;width:60px;height:4px;background-color:var(--primary-color);margin:15px auto 0;transition:width 0.3s ease,background-color 0.3s ease;}
-section:hover .section-title::after{width:100px;background-color:var(--accent-color);}
+section:nth-child(odd){background-color:rgba(29,105,109,0.88);}
+section:nth-child(even){background-color:rgba(1,90,94,0.94);border-top:1px solid var(--border-light);border-bottom:1px solid var(--border-light);}
+.section-title{
+  text-align:center;font-size:2.2rem;color:var(--text-light);
+  margin-bottom:50px;position:relative;
+  text-shadow:0 2px 6px rgba(1,90,94,0.6);
+}
+.section-title::after{
+  content:'';display:block;width:60px;height:4px;
+  background-color:var(--c-accent);
+  margin:15px auto 0;
+  transition:width 0.3s ease,background-color 0.3s ease;
+}
+section:hover .section-title::after{width:100px;background-color:var(--c-accent-light);}
 .grid-2{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center;max-width:1200px;margin:0 auto 40px;}
-.grid-2 h3{color:var(--text-light);margin-bottom:15px;font-size:1.5rem;}
-.grid-2 p,.grid-2 li{color:var(--text-main);}
-.grid-2 strong{color:var(--primary-color);}
+.grid-2 h3{color:var(--c-primary-soft);margin-bottom:15px;font-size:1.5rem;}
+.grid-2 p,.grid-2 li{color:var(--text-light);}
+.grid-2 strong{color:var(--c-accent-light);}
+
+/* === СЕРТИФИКАТЫ === */
 .certificates-grid{display:flex;justify-content:center;gap:15px;flex-wrap:wrap;max-width:1200px;margin:0 auto;}
-.cert-btn{background-color:rgba(49,128,194,0.2);color:var(--text-light);border:2px solid var(--primary-color);padding:15px 25px;border-radius:8px;font-weight:bold;font-size:1rem;cursor:pointer;transition:all 0.3s ease;user-select:none;text-align:center;}
-.cert-btn:hover{background-color:var(--primary-color);transform:translateY(-3px);box-shadow:0 5px 15px rgba(49,128,194,0.4);}
+.cert-btn{
+  background-color:rgba(4,139,145,0.35);
+  color:var(--text-light);
+  border:2px solid var(--c-primary-light);
+  padding:15px 25px;border-radius:8px;
+  font-weight:bold;font-size:1rem;cursor:pointer;
+  transition:all 0.3s ease;user-select:none;text-align:center;
+}
+.cert-btn:hover{background-color:var(--c-accent);border-color:var(--c-accent);transform:translateY(-3px);box-shadow:0 5px 18px rgba(240,114,5,0.45);}
+.cert-btn small{color:var(--c-primary-soft);}
+
+/* === О СЕБЕ === */
 .about-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px;max-width:1200px;margin:0 auto;}
-.about-card{background:rgba(255,255,255,0.05);padding:30px;border-radius:10px;text-align:center;border:1px solid var(--border-color);transition:transform 0.3s;}
-.about-card:hover{transform:translateY(-5px);border-color:var(--primary-color);}
-.about-card h3{margin-bottom:15px;color:var(--primary-color);}
+.about-card{
+  background:rgba(247,176,114,0.10);
+  padding:30px;border-radius:10px;text-align:center;
+  border:1px solid var(--border-light);
+  transition:transform 0.3s, border-color 0.3s;
+}
+.about-card:hover{transform:translateY(-5px);border-color:var(--c-accent-light);}
+.about-card h3{margin-bottom:15px;color:var(--c-accent-light);}
+.about-card p{color:var(--text-light);}
 .about-card .btn{width:100%;margin-top:10px;}
+
+/* === ПРЕЗЕНТАЦИЯ === */
 .presentation-download{text-align:center;max-width:1200px;margin:0 auto;}
-.presentation-download .btn-presentation{display:inline-flex;align-items:center;gap:10px;padding:14px 32px;font-size:1.1rem;background-color:var(--secondary-color);color:#fff;border:1px solid var(--secondary-color);border-radius:5px;text-decoration:none;font-weight:bold;transition:all 0.3s ease;box-shadow:0 4px 15px rgba(0,140,149,0.4);}
-.presentation-download .btn-presentation:hover{background-color:var(--accent-color);border-color:var(--accent-color);transform:translateY(-3px);box-shadow:0 6px 20px rgba(255,103,0,0.5);}
-.map-container{max-width:1200px;margin:0 auto;border-radius:15px;overflow:hidden;box-shadow:0 10px 30px rgba(0,0,0,0.4);transition:box-shadow 0.3s ease;border:1px solid var(--border-color);}
-.map-container:hover{box-shadow:0 15px 40px rgba(49,128,194,0.4);border-color:var(--primary-color);}
+.presentation-download .btn-presentation{
+  display:inline-flex;align-items:center;gap:10px;
+  padding:14px 32px;font-size:1.1rem;
+  background-color:var(--c-accent);
+  color:#fff;
+  border:1px solid var(--c-accent);
+  border-radius:5px;text-decoration:none;font-weight:bold;
+  transition:all 0.3s ease;
+  box-shadow:0 4px 15px rgba(180,109,48,0.45);
+}
+.presentation-download .btn-presentation:hover{
+  background-color:var(--c-accent-deep);
+  border-color:var(--c-accent-deep);
+  transform:translateY(-3px);
+  box-shadow:0 6px 20px rgba(156,73,2,0.55);
+}
+
+/* === КАРТА === */
+.map-container{
+  max-width:1200px;margin:0 auto;border-radius:15px;overflow:hidden;
+  box-shadow:0 10px 30px rgba(1,90,94,0.5);
+  transition:box-shadow 0.3s,border-color 0.3s;
+  border:1px solid var(--border-light);
+}
+.map-container:hover{box-shadow:0 15px 40px rgba(247,150,66,0.35);border-color:var(--c-accent-light);}
 
 /* === FOOTER === */
-footer{background-color:var(--bg-dark);background-image:linear-gradient(rgba(0,140,149,0.9),rgba(81,83,82,0.98)),url('texture3.jpg');background-size:cover;background-position:center;background-attachment:fixed;color:var(--text-light);text-align:center;padding:80px 20px 60px;border-top:2px solid var(--accent-color);}
-footer a{color:var(--accent-color);text-decoration:none;transition:color 0.3s ease;font-weight:bold;}
-footer a:hover{color:#fff;text-shadow:0 0 10px rgba(255,103,0,0.5);}
-footer p{color:var(--text-light);opacity:0.9;}
-.footer-photo{width:120px;height:120px;border-radius:50%;object-fit:cover;border:3px solid var(--primary-color);margin-bottom:20px;transition:transform 0.3s ease;box-shadow:0 0 20px rgba(49,128,194,0.6);}
+footer{
+  background-color:var(--c-primary-deep);
+  background-image:linear-gradient(rgba(4,139,145,0.92),rgba(1,90,94,0.97)),url('texture3.jpg');
+  background-size:cover;background-position:center;background-attachment:fixed;
+  color:var(--text-light);text-align:center;
+  padding:80px 20px 60px;
+  border-top:3px solid var(--c-accent);
+}
+footer a{color:var(--c-accent-light);text-decoration:none;transition:color 0.3s;font-weight:bold;}
+footer a:hover{color:var(--c-accent-soft);text-shadow:0 0 10px rgba(247,176,114,0.6);}
+footer p{color:var(--text-light);opacity:0.92;}
+.footer-photo{
+  width:120px;height:120px;border-radius:50%;object-fit:cover;
+  border:3px solid var(--c-primary-light);
+  margin-bottom:20px;
+  transition:transform 0.3s;
+  box-shadow:0 0 20px rgba(93,195,200,0.6);
+}
 .footer-photo:hover{transform:rotate(5deg) scale(1.05);}
 
 /* === АНИМАЦИИ ПОЯВЛЕНИЯ === */
@@ -108,33 +238,70 @@ footer p{color:var(--text-light);opacity:0.9;}
 .fade-in-up.visible{opacity:1;transform:translateY(0);}
 
 /* === СЛАЙДШОУ === */
-.slideshow{position:relative;width:100%;height:400px;border-radius:10px;overflow:hidden;box-shadow:0 10px 20px rgba(0,0,0,0.4);transition:box-shadow 0.4s ease,border-color 0.4s ease;cursor:pointer;border:1px solid var(--border-color);}
-.slideshow:hover{box-shadow:0 15px 30px rgba(49,128,194,0.4);border-color:var(--primary-color);}
-.slideshow .slide{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;opacity:0;transform:translateX(60px) scale(0.98);transition:opacity 0.6s ease,transform 0.6s ease;pointer-events:none;z-index:1;}
+.slideshow{
+  position:relative;width:100%;height:400px;border-radius:10px;overflow:hidden;
+  box-shadow:0 10px 20px rgba(1,90,94,0.5);
+  transition:box-shadow 0.4s,border-color 0.4s;
+  cursor:pointer;
+  border:1px solid var(--border-light);
+}
+.slideshow:hover{box-shadow:0 15px 30px rgba(247,150,66,0.35);border-color:var(--c-accent-light);}
+.slideshow .slide{
+  position:absolute;inset:0;width:100%;height:100%;
+  object-fit:cover;object-position:center;
+  opacity:0;transform:translateX(60px) scale(0.98);
+  transition:opacity 0.6s ease,transform 0.6s ease;
+  pointer-events:none;z-index:1;
+}
 .slideshow .slide.active{opacity:1;transform:translateX(0) scale(1);pointer-events:auto;z-index:2;}
 .slideshow .slide.leaving-left{opacity:0;transform:translateX(-60px) scale(0.98);z-index:1;}
 .slideshow .slide.leaving-right{opacity:0;transform:translateX(60px) scale(0.98);z-index:1;}
-.slideshow .arrow{position:absolute;top:50%;transform:translateY(-50%);background:rgba(81,83,82,0.8);color:var(--text-light);border:1px solid var(--border-color);width:40px;height:40px;border-radius:50%;cursor:pointer;font-size:1.2rem;display:flex;align-items:center;justify-content:center;opacity:0;transition:opacity 0.3s ease,background 0.3s ease,border-color 0.3s ease;z-index:3;}
+.slideshow .arrow{
+  position:absolute;top:50%;transform:translateY(-50%);
+  background:rgba(1,90,94,0.8);
+  color:var(--text-light);
+  border:1px solid var(--border-light);
+  width:40px;height:40px;border-radius:50%;cursor:pointer;
+  font-size:1.2rem;display:flex;align-items:center;justify-content:center;
+  opacity:0;transition:opacity 0.3s,background 0.3s,border-color 0.3s;
+  z-index:3;
+}
 .slideshow:hover .arrow{opacity:1;}
-.slideshow .arrow:hover{background:var(--accent-color);border-color:var(--accent-color);}
+.slideshow .arrow:hover{background:var(--c-accent);border-color:var(--c-accent);}
 .slideshow .arrow.prev{left:10px;}
 .slideshow .arrow.next{right:10px;}
 .slideshow .dots{position:absolute;bottom:10px;left:0;right:0;display:flex;justify-content:center;gap:6px;z-index:3;}
-.slideshow .dots span{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,0.4);cursor:pointer;transition:background 0.3s ease,transform 0.3s ease;}
-.slideshow .dots span.active{background:var(--accent-color);transform:scale(1.3);box-shadow:0 0 10px var(--accent-color);}
+.slideshow .dots span{
+  width:8px;height:8px;border-radius:50%;
+  background:rgba(255,255,255,0.45);
+  cursor:pointer;transition:background 0.3s,transform 0.3s;
+}
+.slideshow .dots span.active{background:var(--c-accent-light);transform:scale(1.3);box-shadow:0 0 10px var(--c-accent-light);}
 
 /* === ОВЕРЛЕЙ СЕРТИФИКАТОВ === */
-.cert-overlay{display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.85);z-index:9999;justify-content:center;align-items:center;padding:20px;backdrop-filter:blur(5px);cursor:pointer;}
-.cert-overlay img{max-width:90%;max-height:90%;box-shadow:0 0 30px rgba(255,103,0,0.5);border:3px solid var(--primary-color);border-radius:10px;transform:scale(0.9);transition:transform 0.2s ease;cursor:default;}
+.cert-overlay{
+  display:none;position:fixed;top:0;left:0;width:100%;height:100%;
+  background:rgba(1,90,94,0.9);
+  z-index:9999;justify-content:center;align-items:center;
+  padding:20px;backdrop-filter:blur(5px);cursor:pointer;
+}
+.cert-overlay img{
+  max-width:90%;max-height:90%;
+  box-shadow:0 0 30px rgba(247,150,66,0.55);
+  border:3px solid var(--c-accent-light);
+  border-radius:10px;
+  transform:scale(0.9);transition:transform 0.2s ease;cursor:default;
+}
 .cert-overlay.show{display:flex;}
 .cert-overlay.show img{transform:scale(1);}
 
 /* === МОБИЛЬНАЯ ВЕРСИЯ === */
 @media (max-width:768px){
-  nav{flex-direction:column;gap:15px;padding-top:1.4rem;}
+  nav{flex-direction:column;gap:15px;padding-top:1.4rem;align-items:center;}
   nav ul{justify-content:center;margin-left:0;}
-  .jacket-link{height:120px;width:120px;top:-16px;left:50%;margin-left:-60px;transform-origin:50% 0%;}
+  .jacket-link{height:120px;width:120px;top:-16px;left:0;transform-origin:50% 0%;}
   .header-content h1{font-size:2rem;}
+  .header-content p{font-size:1.1rem;}
   .grid-2{grid-template-columns:1fr;}
   .slideshow{height:300px;}
   header{padding:80px 20px 60px;}
@@ -165,7 +332,6 @@ footer p{color:var(--text-light);opacity:0.9;}
 <h1>Дмитрий Загинайченко</h1>
 <p>Эксперт по инспекционному контролю и техническому аудиту. 22 года опыта. Более 1000 успешных проектов в РФ, Азии и Европе.</p>
 <div class="download-buttons">
-<a href="resume.pdf" download class="btn btn-download">📄 Скачать резюме</a>
 <a href="inspections.pptx" download class="btn btn-download">📊 Опыт инспекций</a>
 </div>
 <a href="#contacts" class="btn btn-outline">Связаться со мной</a>
@@ -297,8 +463,8 @@ footer p{color:var(--text-light);opacity:0.9;}
 <div class="about-card">
 <h3>Видео</h3>
 <p style="margin-bottom:15px;font-size:0.9rem;">Смотрите мои видео-отчеты и обзоры на платформах.</p>
-<a href="http://www.youtube.com/@dmitriyzag" target="_blank" class="btn" style="display:block;margin-bottom:10px;background-color:#c4302b;">YouTube Канал</a>
-<a href="https://vkvideo.ru/@club230459730" target="_blank" class="btn" style="display:block;background-color:#0077FF;">ВК Видео</a>
+<a href="http://www.youtube.com/@dmitriyzag" target="_blank" class="btn" style="display:block;margin-bottom:10px;background-color:#9C4902;">YouTube Канал</a>
+<a href="https://vkvideo.ru/@club230459730" target="_blank" class="btn" style="display:block;background-color:#048B91;">ВК Видео</a>
 </div>
 <div class="about-card">
 <h3>Вело</h3>
@@ -332,7 +498,7 @@ footer p{color:var(--text-light);opacity:0.9;}
 <p class="fade-in-up" style="font-size:1.2rem;margin-bottom:10px;">Email: <a href="mailto:dmitriyzag@gmail.com">dmitriyzag@gmail.com</a></p>
 <p class="fade-in-up" style="font-size:1.2rem;margin-bottom:30px;">Мессенджер MAX: <a href="https://max.ru/u/f9LHodD0cOL6ZWB09iDAWEsd8t3aBrEwjmo3U7vGgPO8mizCFn95D8cQHkM" target="_blank">Написать в MAX</a></p>
 <p class="fade-in-up" style="font-size:1.2rem;margin-bottom:30px;">Локация: г. Ростов-на-Дону (готов к командировкам по РФ и СНГ)</p>
-<p class="fade-in-up" style="opacity:0.6;font-size:0.9rem;">© 2026 Дмитрий Загинайченко. Все права защищены.</p>
+<p class="fade-in-up" style="opacity:0.7;font-size:0.9rem;">© 2026 Дмитрий Загинайченко. Все права защищены.</p>
 </footer>
 
 <div id="certOverlay" class="cert-overlay" onclick="hideCert(event)"><img id="certImage" src="" alt="Сертификат"></div>
